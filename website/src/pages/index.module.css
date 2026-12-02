@@ -1,23 +1,115 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.hero {
+  background: var(--taskmate-panel);
+  border-bottom: 1px solid var(--taskmate-line);
+  padding-block: clamp(2.5rem, 8vw, 7rem);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
-}
-
-.buttons {
-  display: flex;
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.kicker,
+.signalLabel {
+  color: var(--taskmate-accent);
+  font-size: 0.875rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  font-size: clamp(2.6rem, 6vw, 5.25rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+}
+
+.lead {
+  color: var(--taskmate-muted);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  max-width: 34ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.signal {
+  background: var(--taskmate-signal);
+  color: var(--taskmate-signal-text);
+  border: 1px solid var(--taskmate-line);
+  border-radius: 0.9rem;
+  padding: clamp(1.15rem, 3.5vw, 2.25rem);
+}
+
+.signalLabel {
+  color: #a4ffdf;
+  border-bottom: 1px solid #527085;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.signal ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.signal li {
+  display: flex;
+  gap: 0.75rem;
+  padding-block: 0.45rem;
+}
+
+.signal li span {
+  color: #a4ffdf;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.library {
+  padding-block: 2.75rem 3.5rem;
+}
+
+.cards {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.card {
+  display: block;
+  border: 1px solid var(--taskmate-line);
+  border-radius: 0.65rem;
+  padding: 1.2rem;
+  background: var(--taskmate-panel);
+}
+
+.card h3 {
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.45rem;
+}
+
+.card p {
+  color: var(--taskmate-muted);
+  margin: 0;
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.card:hover h3 {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
 }
