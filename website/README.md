@@ -58,3 +58,9 @@ The docs site uses Docusaurus and Node.js 20 or later. It does not import the Py
 Before you publish, confirm the demo credit and redistribution rights with the project owner. In the repository settings, set **Pages > Build and deployment > Source** to **GitHub Actions**. The [workflow](../.github/workflows/deploy.yml) runs after pushes to `master` and `feat/documentation`. It also accepts a manual run. If Pages environment rules restrict branches, allow the intended deployment branch.
 
 The workflow downloads LFS objects and publishes `website/build/`. GitHub Pages does not serve the source repository's LFS pointer as a video. The project site path is `/myPA-AI-Python/`.
+
+## Documentation search
+
+The [local search theme](https://github.com/easyops-cn/docusaurus-search-local) indexes the docs during `npm run build`. GitHub Pages serves the index with the site. No account, API key, or external crawler is necessary.
+
+To check search locally, build the site and run `npm run serve`. Open the site and search for `Ollama fallback` in the navigation bar.

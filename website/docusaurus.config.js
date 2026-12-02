@@ -20,6 +20,17 @@ const config = {
   i18n: {defaultLocale: 'en', locales: ['en']},
   markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
 
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */ ({
+        hashed: 'filename',
+        indexBlog: false,
+        indexPages: false,
+      }),
+    ],
+  ],
+
   presets: [
     [
       'classic',
