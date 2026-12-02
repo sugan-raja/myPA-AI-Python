@@ -1,43 +1,60 @@
-# Website
+# Taskmate AI documentation site
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+The docs site uses Docusaurus and Node.js 20 or later. It does not import the Python app or use the root lockfile.
 
-## Installation
+## Local build
 
-```bash
-npm install
-```
+1. From the repository root, initialize Git LFS.
 
-**Note**: feel free to use the package manager of your choice.
+   ```text
+   git lfs install --local
+   ```
 
-## Local Development
+2. Download the demo from Git LFS.
 
-```bash
-npm run start
-```
+   ```text
+   git lfs pull
+   ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+3. Change to `website/`.
+4. Install the packages from the lockfile.
 
-## Build
+   ```text
+   npm ci
+   ```
 
-```bash
-npm run build
-```
+5. Build the site.
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+   ```text
+   npm run build
+   ```
 
-## Deployment
+6. Check that the build contains the binary demo.
 
-Using SSH:
+   ```text
+   node scripts/verify-demo.mjs
+   ```
 
-```bash
-USE_SSH=true npm run deploy
-```
+7. Serve the build.
 
-Not using SSH:
+   ```text
+   npm run serve
+   ```
 
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
+8. Open [the local project site](http://localhost:3000/myPA-AI-Python/).
 
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+## Documentation map
+
+- [About Taskmate AI](docs/about/index.mdx): product scope, links to setup, and [architecture](docs/about/architecture.md).
+- [Getting started](docs/getting-started/installation.md): installation and setup checks.
+- [How to use](docs/using-mypa/conversation-basics.md): voice input and follow-up prompts.
+- [Technical guides](docs/technical-guides/api-reference.md): Python functions, tests, and known issues.
+- [Demo](docs/demo.mdx): video player and YouTube link.
+- [Privacy](docs/privacy.mdx): local data and network requests.
+- [Credits](docs/credits.mdx): ownership, upstream dependencies, and demo credit.
+
+## GitHub Pages
+
+Before you publish, confirm the demo credit and redistribution rights with the project owner. In the repository settings, set **Pages > Build and deployment > Source** to **GitHub Actions**. The [workflow](../.github/workflows/deploy.yml) runs after pushes to `master` and `feat/documentation`. It also accepts a manual run. If Pages environment rules restrict branches, allow the intended deployment branch.
+
+The workflow downloads LFS objects and publishes `website/build/`. GitHub Pages does not serve the source repository's LFS pointer as a video. The project site path is `/myPA-AI-Python/`.
