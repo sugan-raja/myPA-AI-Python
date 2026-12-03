@@ -3,7 +3,7 @@
 Thank you for your interest in contributing!
 
 ## How to Contribute
-- Fork the repository and create your branch from `main`.
+- Fork the repository and create your branch from `master`.
 - Add your feature or bugfix with clear code comments.
 - Ensure all dependencies are listed in `requirements.txt`.
 - Test your changes before submitting a pull request.

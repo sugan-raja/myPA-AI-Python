@@ -47,27 +47,59 @@ A Python 3 voice-controlled virtual assistant.
 
 ## Project Structure
 
-```
+Run the Python app from the repository root with `python main.py`. The documentation site builds separately with npm. See [website/README.md](website/README.md) for site build instructions.
+
+```text
 myPA-AI-Python/
-├── main.py                  # Entry point — dispatcher loop
+├── .github/workflows/deploy.yml # Build and deploy the documentation site
+├── .gitattributes              # Git LFS rules
+├── main.py                     # App entry point and dispatcher
+├── requirements.txt            # Python dependencies
+├── about.txt                   # Developer information
+├── en_US-amy-low.onnx          # Piper voice model
+├── en_US-amy-low.onnx.json      # Piper voice configuration
 ├── handlers/
-│   ├── voice.py             # TTS engine, speak(), voice_change()
-│   ├── listener.py          # Microphone input, wishme(), wishme_end()
-│   ├── datetime_handler.py  # Time and date
-│   ├── personal.py          # About Taskmate / developer info
-│   ├── search.py            # Wikipedia + Google/website search
-│   ├── email_handler.py     # Send email via Gmail SMTP
-│   ├── system.py            # Shutdown / restart / logout / music
-│   ├── reminder.py          # Create and read reminders
-│   ├── screenshot.py        # Take screenshots
-│   ├── system_info.py       # CPU and battery usage
-│   ├── jokes.py             # Random jokes
-│   ├── weather.py           # Weather via OpenWeatherMap API
-│   ├── features.py          # List all capabilities
-│   └── greeting.py          # Greetings and time-aware responses
-├── requirements.txt
-└── about.txt                # Developer info (read by personal handler)
+│   ├── __init__.py
+│   ├── datetime_handler.py     # Time and date
+│   ├── email_handler.py        # Email via Gmail SMTP
+│   ├── features.py             # Spoken feature list
+│   ├── greeting.py             # Time-aware greetings
+│   ├── jokes.py                # Random jokes
+│   ├── listener.py             # Microphone input and session greetings
+│   ├── personal.py             # App and developer information
+│   ├── reminder.py             # Save and read notes
+│   ├── screenshot.py           # Screen capture
+│   ├── search.py               # Wikipedia summaries and website opening
+│   ├── system.py               # System commands and music
+│   ├── system_info.py          # CPU and battery usage
+│   ├── voice.py                # Text-to-speech output
+│   └── weather.py              # Weather via Open-Meteo
+├── tests/
+│   ├── __init__.py
+│   └── test_handlers.py
+└── website/
+    ├── docusaurus.config.js    # Site configuration
+    ├── navbar.js
+    ├── sidebar.js
+    ├── package.json
+    ├── package-lock.json       # Site dependencies
+    ├── docs/                   # Documentation pages
+    │   ├── about/
+    │   ├── getting-started/
+    │   ├── using-mypa/
+    │   └── technical-guides/
+    ├── scripts/verify-demo.mjs # Check the built demo video
+    ├── src/                    # Homepage, styles, and theme
+    └── static/                 # Image and video assets
 ```
+
+### Dependencies and generated files
+
+The repository includes the Piper voice model and its JSON file. It does not include the Vosk model or Piper executable. Git LFS tracks the demo video at `website/static/video/taskmate-demo.mp4`.
+
+The listener uses Vosk and PyAudio, not `SpeechRecognition`. The Python requirements list both pinned and unpinned `requests` entries.
+
+npm installs site packages in `website/node_modules/`. Docusaurus writes metadata to `website/.docusaurus/` and static files to `website/build/`. Git ignores those three directories. The GitHub Pages workflow publishes `website/build/`.
 
 ### Prerequisite for Linux Users: Download Piper Executable
 

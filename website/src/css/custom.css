@@ -1,0 +1,91 @@
+:root {
+  --ifm-color-primary: #29499f;
+  --ifm-color-primary-dark: #25418f;
+  --ifm-color-primary-darker: #233d87;
+  --ifm-color-primary-darkest: #1d326f;
+  --ifm-color-primary-light: #2d50af;
+  --ifm-color-primary-lighter: #2f54b7;
+  --ifm-color-primary-lightest: #355ecd;
+  --ifm-background-color: #fafbff;
+  --ifm-navbar-background-color: #fafbff;
+  --ifm-heading-color: #102445;
+  --ifm-font-color-base: #182b47;
+  --ifm-font-family-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ifm-code-font-size: 92%;
+  --ifm-navbar-shadow: 0 1px 0 #d9e1ef;
+  --taskmate-panel: #eef3fd;
+  --taskmate-line: #c9d5ea;
+  --taskmate-accent: #1a5e58;
+  --taskmate-muted: #405470;
+  --taskmate-signal: #142a43;
+  --taskmate-signal-text: #f0f7ff;
+  --docusaurus-highlighted-code-line-bg: #dce8f9;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #adc5ff;
+  --ifm-color-primary-dark: #90afff;
+  --ifm-color-primary-darker: #81a4ff;
+  --ifm-color-primary-darkest: #5483ff;
+  --ifm-color-primary-light: #cadbff;
+  --ifm-color-primary-lighter: #d9e6ff;
+  --ifm-color-primary-lightest: #f3f6ff;
+  --ifm-background-color: #111b2e;
+  --ifm-navbar-background-color: #151f34;
+  --ifm-heading-color: #f2f6ff;
+  --ifm-font-color-base: #e4ecfc;
+  --ifm-navbar-shadow: 0 1px 0 #354660;
+  --taskmate-panel: #192741;
+  --taskmate-line: #3e5371;
+  --taskmate-accent: #a4ffdf;
+  --taskmate-muted: #c3d1eb;
+  --taskmate-signal: #0e1c31;
+  --docusaurus-highlighted-code-line-bg: #2a4268;
+}
+
+[data-theme='dark'] .button--primary:not(.button--outline) {
+  --ifm-button-color: #112140;
+}
+
+.theme-doc-markdown {
+  --ifm-leading: 1.375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown table {
+  width: 100%;
+  overflow-wrap: normal;
+}
+
+/* Keep links available even when the browser delays sidebar animation frames. */
+.theme-doc-sidebar-item-category > .menu__list {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+  transition: none !important;
+}
+
+.theme-doc-sidebar-item-category.menu__list-item--collapsed > .menu__list {
+  display: none !important;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080f1c;
+  border-radius: 0.65rem;
+  margin-block: 1.5rem;
+}
+
+.taskmate-footer {
+  --ifm-footer-background-color: #142a43;
+  --ifm-footer-link-color: #e4ecfc;
+}
+
+.taskmate-footer__name {
+  color: #a4ffdf;
+  font-weight: 750;
+  margin-bottom: 1.25rem;
+}

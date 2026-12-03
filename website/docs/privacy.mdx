@@ -1,0 +1,47 @@
+---
+title: Privacy
+slug: /privacy
+displayed_sidebar: null
+pagination_next: null
+pagination_prev: null
+---
+
+Taskmate AI uses local speech recognition and a local model endpoint. Some commands send data to other services. The README privacy statement describes model inference. It does not describe the network behavior of every command.
+
+## Microphone and model
+
+The app opens the microphone without a wake word when it waits for input. Vosk converts the audio to text on your computer. The voice output path uses local Piper or pyttsx3. The app does not save microphone recordings.
+
+The app sends unmatched phrases to Ollama on `localhost`. The app has no cloud LLM endpoint and no telemetry code. This description covers the app code. It does not cover what other software or services on your computer record.
+
+## Network requests
+
+| Action | Destination | Data |
+| --- | --- | --- |
+| [Weather](using-mypa/features/web-and-email.md#weather) | Open-Meteo | City name, then latitude and longitude for the first result. |
+| [Wikipedia summary](using-mypa/features/web-and-email.md#wikipedia-summary) | `wikipedia.org` | Topic after the app removes specified strings. |
+| [Open website](using-mypa/features/web-and-email.md#browser-follow-up) | Default browser, then the destination the browser resolves | Follow-up text with `.com` at the end. |
+| [Email](using-mypa/features/web-and-email.md#email) | Gmail SMTP | SMTP credentials for authentication, sender, fixed recipient, and message text. |
+| [Ollama model download](getting-started/installation.md#install-the-models) | Ollama model service | A request for the model files. |
+
+The [demo page](demo.mdx) serves the MP4 from the documentation site. If you follow its YouTube link, your browser connects to YouTube.
+
+## Documentation search
+
+Your browser downloads the search index from this site. It searches that index without sending queries to an external search service.
+
+## Terminal output
+
+The app prints recognized speech and logs the query, Ollama prompt, and model reply. The app does not remove private data from this output. A terminal or a process that captures the output can keep a copy. See [logs and diagnostics](technical-guides/logging-and-debugging.md).
+
+## Local files and secrets
+
+`data.txt` holds your reminder text without encryption. The screenshot command saves an image on disk. The app does not upload those files. `about.txt` contains project information that the app can read aloud.
+
+On Linux, Piper uses a temporary audio file. If voice output fails before file removal, `temp_voice.wav` can stay on disk.
+
+Keep Gmail credentials in environment variables. Use an app password if the account permits one. The repository ignores `.env`, `credentials.json`, and `api_keys.txt`. Git does not ignore `data.txt` or `ss.png` by name.
+
+## Side effects
+
+The app has no sandbox or confirmation step for email and system commands. The Linux voice path also has a shell interpretation risk. See the [configuration precautions](getting-started/configuration.md#precautions) before you run the app.
